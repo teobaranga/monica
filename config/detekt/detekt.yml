@@ -5,8 +5,14 @@ naming:
     ignoreAnnotated:
       - 'Composable'
 
+standard-library:
+  UseEmptyCounterpart:
+    excludes: *compose-generated
+
 style:
   MaxLineLength:
+    excludes: *compose-generated
+  ExplicitCollectionElementAccessMethod:
     excludes: *compose-generated
   UnusedPrivateFunction:
     ignoreAnnotated:
