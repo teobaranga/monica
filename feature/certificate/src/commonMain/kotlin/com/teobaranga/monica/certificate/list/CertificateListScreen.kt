@@ -71,9 +71,6 @@ fun CertificateListScreen(
                         .clickable {
                             onNavigateToCertificate(userCertificate.sha256Hash.hex())
                         },
-                    headlineContent = {
-                        Text(text = userCertificate.issuer)
-                    },
                     supportingContent = {
                         val expiryDate = userCertificate.expiry.format(DateTimeComponents.Formats.RFC_1123)
                         if (userCertificate.isExpired) {
@@ -91,7 +88,9 @@ fun CertificateListScreen(
                             contentDescription = null,
                         )
                     },
-                )
+                ) {
+                    Text(text = userCertificate.issuer)
+                }
             }
         }
     }

@@ -249,7 +249,7 @@ private fun PostTextField(
         ),
         onTextLayout = cursorData.textLayoutResult,
         scrollState = cursorData.scrollState,
-        contentPadding = OutlinedTextFieldDefaults.contentPadding(
+        contentPadding = OutlinedTextFieldDefaults.contentPaddingWithoutLabel(
             top = 0.dp,
             bottom = 0.dp,
         ),

@@ -10,7 +10,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -103,7 +102,6 @@ private fun ConfigurationScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ConfigurationTopAppBar(onClose: () -> Unit, modifier: Modifier = Modifier) {
     TopAppBar(
@@ -133,9 +131,6 @@ private fun ClearDatabaseItem(uiState: ConfigurationUiState, modifier: Modifier 
                     uiState.shouldClearDatabaseOnNextLaunch = !uiState.shouldClearDatabaseOnNextLaunch
                 },
             ),
-        headlineContent = {
-            Text("Clear database on next launch")
-        },
         supportingContent = {
             Text("Warning: any unsynchronized changes will be lost.")
         },
@@ -147,7 +142,9 @@ private fun ClearDatabaseItem(uiState: ConfigurationUiState, modifier: Modifier 
                 },
             )
         },
-    )
+    ) {
+        Text("Clear database on next launch")
+    }
 }
 
 @Composable
@@ -158,13 +155,12 @@ private fun ResetTipsItem(
     ListItem(
         modifier = modifier
             .clickable(onClick = onResetTips),
-        headlineContent = {
-            Text("Reset all the in-app tips")
-        },
         supportingContent = {
             Text("All previously seen tips will be marked as unseen.")
         },
-    )
+    ) {
+        Text("Reset all the in-app tips")
+    }
 }
 
 @Preview
