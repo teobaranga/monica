@@ -12,8 +12,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,7 +38,10 @@ internal fun BirthdayPicker(
     onBirthdaySelect: (Birthday?) -> Unit,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    sheetState: SheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Expanded,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    ),
     viewModel: BirthdayPickerViewModel = assistedMetroViewModel<BirthdayPickerViewModel, BirthdayPickerViewModel.Factory>(
         createViewModel = {
             create(birthday)
@@ -154,7 +158,10 @@ private fun UnknownBirthday(uiState: BirthdayPickerUiState, modifier: Modifier =
 @Composable
 private fun PreviewBirthdayPicker() {
     MonicaTheme {
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val sheetState = rememberBottomSheetState(
+            initialValue = SheetValue.Expanded,
+            enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+        )
         runBlocking { sheetState.show() }
         BirthdayPicker(
             uiState = BirthdayPickerUiState(

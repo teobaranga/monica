@@ -2,6 +2,7 @@ package com.teobaranga.monica.core.ui.datetime
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.text.intl.Locale
 import com.teobaranga.monica.core.datetime.MonthDay
 import kotlinx.datetime.LocalDate
@@ -36,7 +37,7 @@ fun rememberLocalizedDateFormatter(
     includeDay: Boolean = true,
     includeYear: Boolean = true,
 ): LocalDateFormatter {
-    val locale = Locale.current
+    val locale = LocalLocale.current
     return remember(locale, dateStyle, includeYear) {
         LocalDateFormatter(
             locale = locale,

@@ -166,7 +166,6 @@ private fun Item(
         colors = ListItemDefaults.colors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant,
         ),
-        headlineContent = { Text(text = item.title) },
         supportingContent = { Text(text = item.value) },
         trailingContent = if (item.isCopyEnabled) {
             {
@@ -188,7 +187,9 @@ private fun Item(
         } else {
             null
         },
-    )
+    ) {
+        Text(text = item.title)
+    }
 }
 
 @Composable

@@ -9,7 +9,7 @@
     <ID>LongMethod:SetupScreen.kt:@Composable fun SetupScreen</ID>
     <ID>LongParameterList:ContactsScreen.kt:@Composable private fun ContactsScreen</ID>
     <ID>MaxLineLength:MonicaViewModelFactory.kt:MonicaViewModelFactory$override val manualAssistedFactoryProviders: Map&lt;KClass&lt;out ManualViewModelAssistedFactory&gt;, () -&gt; ManualViewModelAssistedFactory&gt;</ID>
-    <ID>ModifierMissing:MonicaApp.kt:@Composable fun MonicaApp</ID>
     <ID>ModifierNotUsedAtRoot:SetupScreen.kt:modifier = modifier .fillMaxSize() .verticalScroll(scrollState) .systemBarsPadding() .imePadding()</ID>
+    <ID>UnusedImport:DatabaseComponent.kt:import kotlinx.coroutines.IO</ID>
   </CurrentIssues>
 </SmellBaseline>
