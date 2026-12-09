@@ -19,7 +19,7 @@ kotlin = "2.5.0"
 
 # Libraries
 browser = "1.10.0"
-coil = "3.6.3"
+coil = "3.7.0"
 compose-placeholder = "1.0.12"
 compose-rules = "0.6.10"
 datastore = "1.3.0"
