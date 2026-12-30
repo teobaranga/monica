@@ -22,6 +22,10 @@
   ],
   packageRules: [
     {
+"matchDatasources":["maven"],
+"registryUrls":["https://maven-central-eu.storage-download.googleapis.com/maven2"]
+},
+    {
       "matchPackageNames": [
         "org.jetbrains.kotlinx:kotlinx-datetime"
       ],
